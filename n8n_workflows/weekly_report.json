@@ -1,0 +1,71 @@
+{
+  "name": "Weekly Business Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "cron-weekly",
+      "name": "Monday 8 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://host.docker.internal:8000/api/reports/weekly",
+        "options": {}
+      },
+      "id": "fetch-report",
+      "name": "Generate Weekly Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-business@example.com",
+        "toEmail": "owner@example.com",
+        "subject": "📊 {{ $json.report_title }} — {{ $json.period.from }} to {{ $json.period.to }}",
+        "text": "={{ $json.email_body }}",
+        "options": {}
+      },
+      "id": "send-report-email",
+      "name": "Email Report to Owner",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [750, 300],
+      "credentials": {
+        "smtp": {
+          "id": "1",
+          "name": "SMTP Account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Monday 8 AM Trigger": {
+      "main": [
+        [{ "node": "Generate Weekly Report", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generate Weekly Report": {
+      "main": [
+        [{ "node": "Email Report to Owner", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": null,
+  "tags": [{ "name": "automation" }, { "name": "reports" }],
+  "triggerCount": 1,
+  "active": false
+}

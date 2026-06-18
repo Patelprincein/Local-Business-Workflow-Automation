@@ -1,0 +1,75 @@
+{
+  "name": "AI Reply Suggestion",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "suggest-reply",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-reply",
+      "name": "Webhook - Reply Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/ai/suggest-reply",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "customer_message",
+              "value": "={{ $json.body.customer_message }}"
+            },
+            {
+              "name": "customer_name",
+              "value": "={{ $json.body.customer_name || 'Customer' }}"
+            },
+            {
+              "name": "context",
+              "value": "={{ $json.body.context || '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "call-ai-api",
+      "name": "Get AI Suggestion",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ draft_reply: $json.draft_reply, customer_name: $json.customer_name, status: $json.status, note: $json.note }) }}"
+      },
+      "id": "respond-reply",
+      "name": "Return Draft to Operator",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [750, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Reply Request": {
+      "main": [
+        [{ "node": "Get AI Suggestion", "type": "main", "index": 0 }]
+      ]
+    },
+    "Get AI Suggestion": {
+      "main": [
+        [{ "node": "Return Draft to Operator", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {},
+  "staticData": null,
+  "tags": [{ "name": "automation" }, { "name": "ai" }],
+  "triggerCount": 1,
+  "active": false
+}

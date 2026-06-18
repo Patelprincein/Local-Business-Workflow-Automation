@@ -1,6 +1,6 @@
 # 🏢 Local Business Workflow Automation
 
-[![CI](https://github.com/your-username/local-business-workflow-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/local-business-workflow-automation/actions/workflows/ci.yml)
+[![CI](https://github.com/Patelprincein/local-business-workflow-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/Patelprincein/local-business-workflow-automation/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -76,7 +76,7 @@ bash scripts/setup.sh
 #### 1. Clone & install
 
 ```bash
-git clone https://github.com/your-username/local-business-workflow-automation
+git clone https://github.com/Patelprincein/local-business-workflow-automation
 cd "local-business-workflow-automation"
 pip install -r requirements.txt
 ```
